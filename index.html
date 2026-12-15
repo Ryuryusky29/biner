@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f7ff">
+    <title>Binario — Konverter Bilangan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Binario, beranda">
+                <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>@NIB binario<span class="brand-period">.</span></span>
+            </a>
+            <span class="topbar-note"><span class="status-dot"></span> KONVERTER BILANGAN</span>
+        </header>
+
+        <section class="hero" aria-labelledby="page-title">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="eyebrow-line"></span> ANGKA JADI LEBIH MUDAH</span>
+                <h1 id="page-title">Ubah angka,<br><span>tanpa ribet.</span></h1>
+                <p>Konversi desimal dan biner secara instan. Masukkan angka, hasilnya langsung muncul.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <span class="orbit orbit-one"></span>
+                <span class="orbit orbit-two"></span>
+                <span class="art-zero">0</span>
+                <span class="art-one">1</span>
+                <span class="art-sparkle">✳</span>
+            </div>
+        </section>
+
+        <section class="converter-card" aria-label="Konverter desimal dan biner">
+            <div class="card-topline">
+                <div>
+                    <span class="section-label">KONVERSI</span>
+                    <h2>Pilih arah konversi</h2>
+                </div>
+                <span class="instant-badge"><span aria-hidden="true">✦</span> Instan</span>
+            </div>
+
+            <div class="mode-switch" role="group" aria-label="Arah konversi">
+                <button class="mode-button is-active" id="decimal-mode" type="button" aria-pressed="true">
+                    <span class="mode-icon decimal-icon" aria-hidden="true">10</span>
+                    Desimal <span class="mode-arrow" aria-hidden="true">→</span> Biner
+                </button>
+                <button class="mode-button" id="binary-mode" type="button" aria-pressed="false">
+                    <span class="mode-icon binary-icon" aria-hidden="true">01</span>
+                    Biner <span class="mode-arrow" aria-hidden="true">→</span> Desimal
+                </button>
+            </div>
+
+            <div class="conversion-grid">
+                <div class="conversion-column">
+                    <label class="field-label" for="number-input">
+                        <span id="input-kind">ANGKA DESIMAL</span>
+                        <span class="base-pill" id="input-base">BASIS 10</span>
+                    </label>
+                    <div class="input-wrap">
+                        <input id="number-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+                            placeholder="Contoh: 42" aria-describedby="input-help input-error">
+                        <button class="clear-button" id="clear-button" type="button" aria-label="Hapus angka" title="Hapus angka">×</button>
+                    </div>
+                    <p class="field-help" id="input-help">Masukkan bilangan bulat positif atau nol.</p>
+                    <p class="field-error" id="input-error" role="status" aria-live="polite"></p>
+                </div>
+
+                <button class="swap-button" id="swap-button" type="button" aria-label="Tukar arah konversi" title="Tukar arah konversi">
+                    <span aria-hidden="true">⇄</span>
+                </button>
+
+                <div class="conversion-column result-column">
+                    <div class="field-label">
+                        <span id="output-kind">ANGKA BINER</span>
+                        <span class="base-pill output-base" id="output-base">BASIS 2</span>
+                    </div>
+                    <div class="result-wrap" aria-live="polite" aria-atomic="true">
+                        <output class="result-value is-empty" id="result-output" for="number-input">—</output>
+                        <button class="copy-button" id="copy-button" type="button" aria-label="Salin hasil" title="Salin hasil" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+                        </button>
+                    </div>
+                    <p class="field-help" id="result-help">Hasil konversi akan tampil di sini.</p>
+                </div>
+            </div>
+
+            <div class="result-details" id="result-details" hidden>
+                <div class="detail-heading">
+                    <span class="detail-icon" aria-hidden="true">✦</span>
+                    <span id="detail-title">Representasi biner</span>
+                    <span class="bit-count" id="bit-count"></span>
+                </div>
+                <div class="bit-display" id="bit-display" aria-label="Representasi bit"></div>
+            </div>
+
+            <div class="examples">
+                <span class="examples-label">COBA:</span>
+                <button class="example-chip" type="button" data-decimal="10">10</button>
+                <button class="example-chip" type="button" data-decimal="42">42</button>
+                <button class="example-chip" type="button" data-decimal="255">255</button>
+                <span class="examples-hint" id="examples-hint">contoh desimal</span>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>Dibuat untuk belajar, dirancang untuk bersenang-senang.</span>
+            <span class="footer-bits" aria-hidden="true">0101 <span>·</span> 1010 <span>·</span> 0110</span>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
